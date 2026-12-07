@@ -1,1 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faros — Google Business Profile Manager | فاروس</title>
+<meta name="description" content="Manage your Google Business Profile locations, hours, reviews, photos, posts, and performance insights straight from Android — with zero intermediary servers.">
+<link rel="icon" type="image/png" href="./logo-mark.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --surface-soft: #ecf5f1;
+    --text: #151b18;
+    --muted: #52615a;
+    --border: #dce5e0;
+    --brand: #0e7c5a;
+    --brand-dark: #073f2e;
+    --accent: #169870;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c1210;
+      --surface: #131c18;
+      --surface-soft: #102b22;
+      --text: #ecf2ef;
+      --muted: #9eb0a7;
+      --border: #24332d;
+      --brand: #3fd09e;
+      --brand-dark: #052218;
+      --accent: #52e0af;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Naskh Arabic", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  a { color: var(--brand); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
 
+  /* Header */
+  header {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 800;
+    font-size: 19px;
+  }
+  .brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: block;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nav-links a { text-decoration: none; }
+  .nav-links a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, #04150f 0%, #0a4433 58%, #0e7c5a 100%);
+    color: #ffffff;
+    padding: 56px 0 48px;
+  }
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-logo {
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+  }
+  .hero-copy { flex: 1; min-width: 260px; }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.2;
+  }
+  .hero p {
+    margin: 0 0 20px;
+    max-width: 620px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: #ffffff;
+    color: #0e7c5a;
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  /* Main sections */
+  main { padding: 36px 0 64px; }
+  h2 {
+    margin: 34px 0 14px;
+    font-size: 22px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: var(--brand);
+  }
+  .card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .callout {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 16px;
+  }
+  .callout ul { margin: 10px 0 0; padding-inline-start: 20px; }
+  .callout li { margin: 6px 0; font-size: 14.5px; }
+
+  .ar-section {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0 40px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./">
+      <img src="./logo-mark.png" alt="Faros logo">
+      <span>Faros · فاروس</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#features">Features</a>
+      <a href="#data-use">Google Data Use</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="#ar" lang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <img class="hero-logo" src="./logo-mark.png" alt="Faros app icon">
+    <div class="hero-copy">
+      <span class="badge">ANDROID APP · 12 LANGUAGES</span>
+      <h1>Faros — Google Business Profile Manager</h1>
+      <p>Manage all of your business locations from one fast Android app: update opening hours and holidays, reply to reviews and Q&amp;A, publish posts, upload photos, and track performance directly with your Google account.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./privacy.html">Privacy Policy</a>
+        <a class="btn btn-ghost" href="mailto:support@inestomdev.com">Contact Support</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <h2 id="features">What Faros Helps Business Owners Do</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Multi-Branch Control</h3>
+      <p>Search, favorite, and edit all verified Google Business Profile locations from one dashboard, with bulk branch templates and offline queuing.</p>
+    </div>
+    <div class="card">
+      <h3>Hours &amp; Holidays</h3>
+      <p>Update regular weekly hours, special holiday schedules, and service hours (delivery, pickup, drive-through) in seconds.</p>
+    </div>
+    <div class="card">
+      <h3>Reviews, Q&amp;A &amp; QR</h3>
+      <p>Read and reply to customer reviews using reusable templates, answer customer questions, and print local review QR codes.</p>
+    </div>
+    <div class="card">
+      <h3>Photos, Posts &amp; Insights</h3>
+      <p>Publish Google updates, track views, calls, direction requests, website clicks, profile completeness, and Maps suggested edits.</p>
+    </div>
+  </div>
+
+  <h2 id="data-use">Transparency &amp; Google API Data Use</h2>
+  <div class="callout">
+    <strong>Direct device-to-Google connection — no Faros backend server.</strong>
+    <ul>
+      <li><strong>Google Business Profile (<code>business.manage</code>):</strong> Used strictly so signed-in business owners and managers can view and update the business locations they already manage on Google.</li>
+      <li><strong>Optional Google Drive Backup (<code>drive.appdata</code>):</strong> Disabled by default. Only when you switch on Drive Backup in Settings does Faros store your local team notes, templates, and planned posts inside your own hidden Drive app folder (<code>appDataFolder</code>). Faros never sees other Drive files.</li>
+      <li><strong>No third-party data resale:</strong> Business data stays on your device cache and travels directly between your phone and Google's APIs. Read our full <a href="./privacy.html">Privacy Policy</a> for details on data storage, permissions, and advertising disclosures.</li>
+    </ul>
+  </div>
+
+  <section id="ar" class="ar-section" lang="ar" dir="rtl">
+    <h2>فاروس — إدارة الملف التجاري على Google من هاتفك</h2>
+    <div class="callout">
+      <strong>تطبيق Android مباشر دون أي خادم وسيط</strong>
+      <ul>
+        <li>إدارة جميع فروع نشاطك التجاري من مكان واحد: تحديث الاسم والعنوان والهاتف والموقع وساعات العمل وأيام العطل والخدمات والصور والمنشورات.</li>
+        <li>متابعة تقييمات العملاء وأسئلتهم والرد عليها باستخدام قوالب جاهزة، وإنشاء رمز QR لرابط التقييم، ومراقبة إحصاءات الأداء والمشاهدات والاتصالات.</li>
+        <li><strong>خصوصية كاملة:</strong> يتصل التطبيق مباشرة بواجهات Google باستخدام حسابك أنت، والنسخ الاحتياطي إلى Google Drive اختياري داخل مجلد خفي خاص بالتطبيق. راجع <a href="./privacy.html">سياسة الخصوصية الكاملة</a>.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span><strong>Faros / فاروس</strong> · Package: <code>com.inestomdev.bpm</code></span>
+    <span><a href="./privacy.html">Privacy Policy · سياسة الخصوصية</a> · <a href="mailto:support@inestomdev.com">support@inestomdev.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
